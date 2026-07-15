@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Search Abstraction Layer</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🔍 Image Search Abstraction Layer</h1>
+    <p class="subtitle">A freeCodeCamp project &mdash; search images via a JSON API, backed by <a href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>.</p>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="search">Search</button>
+      <button class="tab-btn" data-tab="recent">Recent Searches</button>
+      <button class="tab-btn" data-tab="api">API</button>
+    </nav>
+
+    <section id="search-tab" class="tab-panel active">
+      <form id="search-form" class="search-form">
+        <input type="text" id="search-input" placeholder="Search for images (e.g. lolcats funny)" required />
+        <input type="number" id="page-input" min="1" value="1" title="Page number" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <div id="results" class="results-grid"></div>
+
+      <div id="pagination" class="pagination" hidden>
+        <button id="prev-page">&larr; Prev</button>
+        <span id="page-label"></span>
+        <button id="next-page">Next &rarr;</button>
+      </div>
+    </section>
+
+    <section id="recent-tab" class="tab-panel">
+      <div class="recent-header">
+        <h2>Most Recently Submitted Searches</h2>
+        <button id="refresh-recent">Refresh</button>
+      </div>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+
+    <section id="api-tab" class="tab-panel">
+      <h2>API Reference</h2>
+      <div class="api-doc">
+        <h3>GET /query/:search</h3>
+        <p>Returns image results for a search string. Paginate with <code>?page=n</code>.</p>
+        <pre>GET /query/lolcats%20funny?page=2</pre>
+        <pre>{
+  "search": "lolcats funny",
+  "page": 2,
+  "totalResults": 4821,
+  "results": [
+    {
+      "imageUrl": "https://...",
+      "thumbnail": "https://...",
+      "description": "a funny cat",
+      "pageUrl": "https://...",
+      "creator": "someone",
+      "license": "CC BY 2.0"
+    }
+  ]
+}</pre>
+        <h3>GET /recent</h3>
+        <p>Returns the most recently submitted search strings, most recent first.</p>
+        <pre>GET /recent</pre>
+        <pre>[
+  { "term": "lolcats funny", "when": "2026-07-15T12:00:00.000Z" }
+]</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the freeCodeCamp APIs &amp; Microservices curriculum.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
